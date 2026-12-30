@@ -115,8 +115,9 @@ new IntersectionObserver(([e]) => {
 }).observe(about);
 for (const card of $$(".reel-card")) {
   const video = $<HTMLVideoElement>("video", card);
-  const start = () => {
+  const start = (e?: Event) => {
     if (reduced.matches) return;
+    if (e instanceof PointerEvent && e.pointerType !== "mouse") return;
     if (!video.src) video.src = video.dataset.preview!;
     video.play().then(() => card.classList.add("is-previewing")).catch(() => {});
   };
@@ -131,7 +132,8 @@ for (const card of $$(".reel-card")) {
 const ribbon = $(".ribbon");
 let hold = false, ribbonSeen = false, dragged = false, startX = 0, startLeft = 0, pos = 0, last = 0;
 const track = $(".ribbon-track", ribbon);
-if (!reduced.matches && track.offsetWidth > ribbon.clientWidth) {
+const finePointer = matchMedia("(pointer: fine)");
+if (!reduced.matches && finePointer.matches && track.offsetWidth > ribbon.clientWidth) {
   const clone = track.cloneNode(true) as HTMLElement;
   clone.setAttribute("aria-hidden", "true");
   clone.setAttribute("inert", "");
@@ -195,7 +197,7 @@ const occasionFor = (category: string): Occasion =>
   ["weddings", "sde", "drone", "editorial"].includes(category) ? "wedding" : ["debuts", "christenings"].includes(category) ? "debut" : "brand";
 let opener: HTMLElement | null = null;
 
-let preferredVolume = 0.85;
+let preferredVolume = 1;
 let fadeRaf = 0;
 let programmaticVolume = false;
 let closingFilm = false;
