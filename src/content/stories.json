@@ -1,0 +1,229 @@
+[
+  {
+    "id": "mariot-wedding",
+    "title": "Mariot Wedding Story",
+    "category": "weddings",
+    "location": "Wedding day",
+    "cover": "weddings/mariot-wedding-01",
+    "gallery": [
+      "weddings/mariot-wedding-01",
+      "weddings/mariot-wedding-03",
+      "weddings/mariot-wedding-02"
+    ],
+    "deliverables": [
+      "Wedding photography",
+      "3 highlights"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 1
+  },
+  {
+    "id": "agot-wedding",
+    "title": "Mr. & Mrs. Agot",
+    "category": "weddings",
+    "location": "Wedding day",
+    "cover": "agot/14-image",
+    "gallery": [
+      "agot/14-image",
+      "agot/23-image",
+      "agot/29-image",
+      "agot/13-image",
+      "agot/04-image",
+      "agot/09-image",
+      "agot/03-image",
+      "agot/15-image",
+      "agot/19-image",
+      "agot/22-image",
+      "agot/27-image",
+      "agot/18-image"
+    ],
+    "deliverables": [
+      "Prep to reception",
+      "12 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 2
+  },
+  {
+    "id": "intimate-wedding",
+    "title": "An Intimate Afternoon",
+    "category": "weddings",
+    "location": "Myons Cuisine",
+    "cover": "intimate/27-image",
+    "gallery": [
+      "intimate/27-image",
+      "intimate/21-image",
+      "intimate/22-image",
+      "intimate/25-image",
+      "intimate/24-image",
+      "intimate/31-image",
+      "intimate/23-image",
+      "intimate/34-image",
+      "intimate/32-image",
+      "intimate/35-image",
+      "intimate/36-image",
+      "intimate/18-image"
+    ],
+    "deliverables": [
+      "Intimate wedding",
+      "12 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 3
+  },
+  {
+    "id": "adventure-pre-nup",
+    "title": "Adventure Pre-Nup",
+    "category": "weddings",
+    "location": "Outdoor session",
+    "cover": "weddings/adventure-pre-nup-01",
+    "gallery": [
+      "weddings/adventure-pre-nup-01",
+      "weddings/adventure-pre-nup-02",
+      "weddings/adventure-pre-nup-03"
+    ],
+    "deliverables": [
+      "Pre-nup session",
+      "Natural light"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 4
+  },
+  {
+    "id": "christening-day",
+    "title": "A Christening Day",
+    "category": "christenings",
+    "location": "Church ceremony",
+    "cover": "christening/16-image",
+    "gallery": [
+      "christening/16-image",
+      "christening/09-image",
+      "christening/10-image",
+      "christening/17-image",
+      "christening/01-image",
+      "christening/11-image",
+      "christening/18-image",
+      "christening/22-image",
+      "christening/14-image",
+      "christening/21-image",
+      "christening/20-image",
+      "christening/02-image"
+    ],
+    "deliverables": [
+      "Christening",
+      "12 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 5
+  },
+  {
+    "id": "cielo-xviii",
+    "title": "Cielo · XVIII",
+    "category": "debuts",
+    "location": "Pre-debut editorial",
+    "cover": "debut/cielo-thumb",
+    "gallery": [
+      "debut/cielo-thumb",
+      "debut/cielo-01",
+      "debut/cielo-02",
+      "debut/cielo-03"
+    ],
+    "deliverables": [
+      "Pre-debut portraits",
+      "Concept styling"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 6
+  },
+  {
+    "id": "maria-xxxv",
+    "title": "Maria · XXXV",
+    "category": "debuts",
+    "location": "Birthday portraits",
+    "cover": "maria/13-image",
+    "gallery": [
+      "maria/13-image",
+      "maria/08-image",
+      "maria/16-image",
+      "maria/24-image",
+      "maria/26-image",
+      "maria/12-image",
+      "maria/09-image",
+      "maria/06-image",
+      "maria/21-image",
+      "maria/23-image"
+    ],
+    "deliverables": [
+      "Birthday shoot",
+      "10 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 7
+  },
+  {
+    "id": "park-afternoon",
+    "title": "An Afternoon in the Park",
+    "category": "weddings",
+    "location": "Outdoor session",
+    "cover": "weddings/3",
+    "gallery": [
+      "weddings/3",
+      "weddings/1-1",
+      "weddings/2-2",
+      "weddings/4",
+      "weddings/5",
+      "weddings/6",
+      "weddings/7",
+      "weddings/8",
+      "weddings/untitled-1"
+    ],
+    "deliverables": [
+      "Pre-nup session",
+      "9 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 8
+  },
+  {
+    "id": "birthday-wish",
+    "title": "Make a Wish",
+    "category": "debuts",
+    "location": "Birthday portraits",
+    "cover": "birthday/04-image",
+    "gallery": [
+      "birthday/04-image",
+      "birthday/08-image",
+      "birthday/10-image",
+      "birthday/05-image",
+      "birthday/02-image",
+      "birthday/17-image",
+      "birthday/13-image"
+    ],
+    "deliverables": [
+      "Birthday shoot",
+      "7 frames"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 9
+  },
+  {
+    "id": "debut-portraits",
+    "title": "Debut Portrait Collection",
+    "category": "debuts",
+    "location": "Various celebrants",
+    "cover": "debut/venice",
+    "gallery": [
+      "debut/venice",
+      "debut/nicole",
+      "debut/k-t",
+      "debut/alternate-intro",
+      "debut/screen-grab"
+    ],
+    "deliverables": [
+      "Debut highlights",
+      "Five concept sets"
+    ],
+    "cameraSpec": "Our usual kit: Sony A7 III with Sigma Art and Samyang primes",
+    "featuredOrder": 10
+  }
+]

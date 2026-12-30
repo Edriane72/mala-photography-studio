@@ -1,0 +1,38 @@
+[
+  {
+    "id": "camera-shy",
+    "question": "We’re so awkward on camera. Will we look stiff?",
+    "answer": "Don’t worry, you don’t have to perform. Joswa gives small, easy prompts and lets the real reactions happen. The free pre-nup shoot in the wedding package is a nice practice run too.",
+    "order": 1
+  },
+  {
+    "id": "included",
+    "question": "What’s in the full wedding package, and how do we book?",
+    "answer": "Wedding photos, a wedding story film, a documentary film, a free pre-nup shoot, a copy of the raw files, drone shots, online storage and a monogram. Send us your date and we’ll walk you through booking.",
+    "order": 2
+  },
+  {
+    "id": "travel",
+    "question": "Do you travel outside Bulacan?",
+    "answer": "Yes! We cover Bulacan, Metro Manila, Central Luzon, Calabarzon and the Cordillera. If you’re farther out, just tell us your venue and we’ll sort out the travel together.",
+    "order": 3
+  },
+  {
+    "id": "raw",
+    "question": "Do we get the raw files? How long does editing take?",
+    "answer": "The wedding package comes with a copy of your raw files plus online storage. Ask us about your delivery date when you book. A same day edit plays right at your reception.",
+    "order": 4
+  },
+  {
+    "id": "rain",
+    "question": "What if it rains, or the venue says no drones?",
+    "answer": "We only fly when the weather, airspace and venue rules allow it. If the drone has to stay put, we get more shots from the ground, including the details and architecture.",
+    "order": 5
+  },
+  {
+    "id": "bundle",
+    "question": "Can we add the Roving Photoman, or just book editing or a commercial?",
+    "answer": "Sure can. Core Memories by MÁLA, commercial shoots, debuts and editing can each be booked on their own or added to a package.",
+    "order": 6
+  }
+]

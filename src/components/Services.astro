@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import { url } from "../lib/site";
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="services section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <p class="eyebrow">Nine things we do</p>
+    <h2 id="services-title">Whatever you’re <em>celebrating</em></h2>
+    <div class="service-grid">
+      {services.map(({ data }) => (
+        <details name="svc">
+          <summary>{data.title}</summary>
+          <div class="service-body">
+            <img src={url(data.image)} alt={data.alt} loading="lazy" width="480" height="320" />
+            <p>{data.body}</p>
+            <p class="service-links">
+              <a href="#inquire" data-occasion={data.occasion}>Ask about this →</a>
+              {data.sample && <button type="button" class="link" data-film={data.sample}>Watch one ▶</button>}
+            </p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

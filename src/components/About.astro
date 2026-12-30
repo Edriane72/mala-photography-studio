@@ -1,0 +1,34 @@
+---
+import { url } from "../lib/site";
+const gear = [
+  ["Camera", ["Sony A7 III (full-frame, dual card slots)"]],
+  ["Lenses", ["Sigma Art 50mm f/1.4", "Sigma Art 85mm f/1.4", "Samyang 35mm f/1.4", "Sony 70–200mm f/4 G", "7Artisans 14mm f/2.8"]],
+  ["Drone, gimbal & lights", ["DJI Mini 4 Pro drone", "DJI RS 4 Pro gimbal", "Benro S4 Pro tripod", "Amaran 60x and Ulanzi 40W lights"]],
+] as const;
+---
+<section class="about section textured" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <figure class="portrait">
+      <video muted loop playsinline preload="none" poster={url("/media/posters/about-joswa.webp")} data-autoplay={url("/media/about/about-joswa.mp4")} aria-label="Short silent reel: a silhouette at sunset"></video>
+      <figcaption class="mono">Joswa Mahinay · founder, director &amp; lead editor</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">The person behind the camera</p>
+      <h2 id="about-title">Hi, I’m <em>Joswa Mahinay</em>.</h2>
+      <p>I’m based in San Jose del Monte, Bulacan, and I started MÁLA because your biggest days shouldn’t feel like a stiff photo shoot. I look for the real stuff: a quiet glance, a sudden laugh, that deep breath right before the church doors open. Then I frame, edit and color it into a film you’ll want to rewatch.</p>
+      <h3>Before and after our color edit</h3>
+      <div class="compare" style="--split:50%">
+        <img src={url("/media/photos/lab/graded-1200.webp")} alt="Wedding frame with the MÁLA warm filmic grade" loading="lazy" width="1200" height="800" />
+        <img class="flat" src={url("/media/photos/lab/flat-simulated-1200.webp")} alt="The same frame in a simulated flat profile" loading="lazy" width="1200" height="800" />
+        <input type="range" min="0" max="100" value="50" aria-label="Compare flat frame and MÁLA film grade" />
+      </div>
+      <p class="mono note">Drag the slider. The “before” is a simulation we made from the finished photo, just to show the difference.</p>
+      <details class="gear">
+        <summary>Curious about our gear?</summary>
+        <dl>
+          {gear.map(([group, items]) => (<div><dt>{group}</dt>{items.map((g) => <dd>{g}</dd>)}</div>))}
+        </dl>
+      </details>
+    </div>
+  </div>
+</section>

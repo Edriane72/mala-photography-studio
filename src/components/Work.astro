@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import { photo } from "../lib/media";
+const stories = (await getCollection("stories")).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder).slice(0, 10);
+const labels = { weddings: "Weddings & Pre-Nups", debuts: "Debuts & Birthdays", christenings: "Christenings & Family", editorial: "Editorial & Portraits" };
+const present = (Object.keys(labels) as (keyof typeof labels)[]).filter((c) => stories.some((s) => s.data.category === c));
+---
+<section class="work section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="eyebrow">Some of our favorites</p>
+    <h2 id="work-title">People who let us <em>tag along</em></h2>
+    <div class="work-bar">
+      <div class="chips" role="group" aria-label="Filter stories">
+        <button type="button" data-filter="all" aria-pressed="true">All stories ({stories.length})</button>
+        {present.map((c) => (<button type="button" data-filter={c} aria-pressed="false">{labels[c]}</button>))}
+      </div>
+    </div>
+    <ul class="gallery">
+      {stories.map(({ id, data }) => {
+        const p = photo(data.cover);
+        return (
+          <li class="story" data-category={data.category} data-flip-id={id}>
+            <button type="button" data-story={id} aria-haspopup="dialog">
+              <span class="story-frame"><img src={p.src} srcset={p.srcset} sizes="(min-width: 960px) 80vw, 160vw" width={p.width} height={p.height} alt={`${data.title}, ${data.location}`} loading="lazy" decoding="async" /></span>
+              <span class="story-title">{data.title}</span>
+              <span class="mono">{data.location} · {data.deliverables.join(" · ")}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

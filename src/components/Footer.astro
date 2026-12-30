@@ -1,0 +1,33 @@
+---
+import Monogram from "./Monogram.astro";
+import Contact from "./Contact.astro";
+import { site, url } from "../lib/site";
+const explore = [["work", "Work"], ["films", "Featured films"], ["process", "How it works"], ["services", "Services"], ["about", "About me"], ["faq", "FAQ"], ["inquire", "Check your date"]];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-lockup"><Monogram size={52} /><span><span class="brand-word">{site.wordmark}</span><span class="studio-line">Photography Studio</span></span></p>
+        <p><em>Your moments, Our passion.</em></p>
+        <p class="footer-where">{site.city}<br />DTI &amp; BIR registered · Nationwide</p>
+      </div>
+      <div><h2>Explore</h2><ul class="two-col">{explore.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}<li><a href={site.coreMemories} target="_blank" rel="noopener noreferrer">Core Memories ↗</a></li></ul></div>
+      <div>
+        <h2>Say hi</h2>
+        <ul>
+          <li><Contact kind="email" /></li>
+          <li><Contact kind="phone" /></li>
+          <li class="footer-social"><a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><a href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        </ul>
+      </div>
+      <ul class="qr-row" aria-label="Scan to follow">
+        {[["TikTok", "tiktok", site.tiktok], ["Instagram", "instagram", site.instagram]].map(([label, file, href]) => (
+          <li><a href={href} target="_blank" rel="noopener noreferrer"><img src={url(`/qr/${file}.png`)} alt={`QR code for MÁLA on ${label}`} width="92" height="92" loading="lazy" /><span>{label}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <p class="legal mono">© <span id="year">{new Date().getFullYear()}</span> {site.name} · By {site.owner}. All rights reserved. <a href={url("/privacy/")}>Privacy</a></p>
+  </div>
+</footer>
+<script>document.getElementById("year")!.textContent = String(new Date().getFullYear());</script>

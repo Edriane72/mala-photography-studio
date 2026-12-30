@@ -1,0 +1,21 @@
+---
+import { site } from "../lib/site";
+import { photo } from "../lib/media";
+const stack = ["agot/14-image", "intimate/36-image", "birthday/08-image"].map((id) => photo(id).src);
+---
+<section class="core section" id="core-memories" aria-labelledby="core-title">
+  <div class="wrap split">
+    <div>
+      <p class="badge mono">Our sister service, for your guests</p>
+      <h2 id="core-title">Meet Core Memories, our <em>Roving Photoman</em>.</h2>
+      <p>While we’re busy with you, our Roving Photoman hangs out with your guests, snapping the fun and giving them something to take home. Great for weddings, debuts, birthdays and company parties.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-brass" id="add-roving">+ Yes, add the Roving Photoman</button>
+        <a class="btn btn-glass" href={site.coreMemories} target="_blank" rel="noopener noreferrer">Find Core Memories on Facebook ↗</a>
+      </div>
+    </div>
+    <div class="print-stack" aria-hidden="true">
+      {stack.map((src) => (<img src={src} alt="" loading="lazy" width="274" height="416" />))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/manrope/latin-300.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "../styles/global.css";
+import { site, url } from "../lib/site";
+
+interface Props { title?: string; description?: string; path?: string; noindex?: boolean }
+const {
+  title = "MÁLA Photography Studio · Wedding, debut and brand films in Bulacan",
+  description = "Cinematic photography, same day edit films and candid storytelling for weddings, debuts and brands. DTI & BIR registered, City of San Jose del Monte, Bulacan.",
+  path = "/",
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(url(path), Astro.site).href;
+const image = new URL(url("/media/brand/og.jpg"), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PhotographyBusiness",
+  name: site.name,
+  url: new URL(url("/"), Astro.site).href,
+  image,
+  slogan: "Your moments, Our passion",
+  telephone: "+" + site.phoneIntl,
+  founder: { "@type": "Person", name: site.owner },
+  address: { "@type": "PostalAddress", addressLocality: "City of San Jose del Monte", addressRegion: "Bulacan", addressCountry: "PH" },
+  areaServed: ["Bulacan", "Metro Manila", "Central Luzon", "Calabarzon", "Cordillera Administrative Region"],
+  sameAs: [site.facebook, site.instagram, site.tiktok],
+};
+---
+<!doctype html>
+<html lang="en-PH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2F0804" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="apple-touch-icon" href={url("/media/brand/apple-touch-icon.png")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body style={`--arc:url(${url("/media/brand/arc.webp")});--foil:url(${url("/media/brand/foil.webp")})`} data-base={import.meta.env.BASE_URL}>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

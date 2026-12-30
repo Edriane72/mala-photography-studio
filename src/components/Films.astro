@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import { url } from "../lib/site";
+const films = (await getCollection("films")).sort((a, b) => a.data.order - b.data.order);
+const flagship = films.filter((f) => f.data.placement === "flagship");
+const ribbonOrder = ["r-and-c-pre-wedding", "jayson-and-joyce", "the-rings", "sherry-and-rein", "moses-and-laine", "golden-hour-teaser", "honor-philippines", "gerald-and-mervielynn", "hindi-pala-ako", "xiao-cafe", "sponty-rides"];
+const reels = ribbonOrder.map((id) => films.find((f) => f.id === id)!);
+const poster = (m: string) => url(`/media/posters/film-${m}.webp`);
+---
+<section class="films section" id="films" aria-labelledby="films-title">
+  <div class="wrap">
+    <p class="eyebrow">Press play</p>
+    <h2 id="films-title">Films, <em>sound on</em></h2>
+    <div class="segmented" role="tablist" aria-label="Flagship films">
+      {flagship.map((f, i) => (<button type="button" role="tab" id={`tab-${f.id}`} aria-controls={`panel-${f.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{f.data.title}</button>))}
+    </div>
+    {flagship.map((f, i) => (
+      <div role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} hidden={i !== 0} class="stage-panel">
+        <button type="button" class="theater" data-film={f.id} aria-label={`Play ${f.data.title}`}>
+          <img src={poster(f.data.media)} alt="" width="640" height="360" loading="lazy" />
+          <span class="play" aria-hidden="true">▶</span>
+        </button>
+        <p class="mono">{f.data.kind}{f.data.credit && ` · ${f.data.credit}`}</p>
+        <p>{f.data.summary}</p>
+        {f.data.strip && (
+          <dl class="strip">
+            <div><dt>The idea</dt><dd>{f.data.strip.brief}</dd></div>
+            <div><dt>How we shot it</dt><dd>{f.data.strip.craft}</dd></div>
+            <div><dt>How it turned out</dt><dd>{f.data.strip.payoff}</dd></div>
+          </dl>
+        )}
+      </div>
+    ))}
+  </div>
+  <div class="ribbon" tabindex="0" role="region" aria-label="Film reels">
+    <ul class="ribbon-track">
+      {reels.map((f) => (
+        <li>
+          <button type="button" class="reel-card" data-film={f.id}>
+            <img src={url(`/media/posters/reel-${f.data.media}.webp`)} alt="" width="540" height="960" loading="lazy" />
+            <video muted loop playsinline preload="none" data-preview={url(`/media/previews/${f.data.media}.mp4`)} aria-hidden="true"></video>
+            <span class="reel-label"><strong>{f.data.title}</strong><span class="mono">{f.data.kind}</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --bg-espresso: #2f0804;
+  --bg-cinema-noir: #190302;
+  --bg-burgundy-card: #47120a;
+  --bg-burgundy-gradient: linear-gradient(160deg, #6b2a1c 0%, #220503 100%);
+  --surface-editorial-ivory: #f6ece2;
+  --ink-cream: #f6ece2;
+  --ink-muted: #d1b6a8;
+  --accent-brass: #d9a93f;
+  --accent-gold-bright: #e7bd57;
+  --accent-emerald-trust: #3e9b6c;
+  --border-terracotta: #6a3426;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Manrope", system-ui, sans-serif;
+  --ease-dolly: cubic-bezier(0.22, 1, 0.36, 1);
+  --wrap: min(100% - clamp(2rem, 6vw, 6rem), 84rem);
+}

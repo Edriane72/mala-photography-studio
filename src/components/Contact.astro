@@ -1,0 +1,5 @@
+---
+// E-mail and phone are assembled in the browser so plain-HTML scrapers find nothing.
+const { kind, copy = false } = Astro.props as { kind: "email" | "phone"; copy?: boolean };
+---
+<a data-contact={kind} href="#inquire">{kind === "email" ? "Email the studio" : "Call or text the studio"}</a>{copy && <button type="button" class="link copy" data-copy={kind}>Copy</button>}

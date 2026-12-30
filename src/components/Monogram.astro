@@ -1,0 +1,6 @@
+---
+// The studio's own gold-foil monogram, cut from the original artwork.
+import { url } from "../lib/site";
+const { size = 40 } = Astro.props;
+---
+<img src={url("/media/brand/monogram-gold.webp")} width={size} height={Math.round(size * 0.72)} alt="" />

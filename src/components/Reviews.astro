@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import { site } from "../lib/site";
+const items = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+const month = (ym: string) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-PH", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+{items.length > 0 && (
+<section class="reviews section textured" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <p class="eyebrow">Kind words</p>
+    <h2 id="reviews-title">What people <em>say</em></h2>
+    <ul class="review-grid">
+      {items.map(({ data }) => (
+        <li class="review">
+          <p class="mono">{data.occasionLabel}</p>
+          {data.isSummary ? <p class="quote">{data.quote}</p> : <blockquote class="quote">“{data.quote}”</blockquote>}
+          <p><strong>{data.clientName}</strong> · <span class="mono">{month(data.verifiedDate)}</span></p>
+          <a href={data.linkUrl} target="_blank" rel="noopener noreferrer">{data.linkLabel} ↗</a>
+        </li>
+      ))}
+    </ul>
+    <p class="whisper">Booked MÁLA before? <a href={site.facebookReviews} target="_blank" rel="noopener noreferrer">Review us on Facebook ↗</a></p>
+  </div>
+</section>
+)}

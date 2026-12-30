@@ -1,0 +1,40 @@
+---
+import Monogram from "./Monogram.astro";
+import { site } from "../lib/site";
+const links = [
+  ["work", "Work"], ["films", "Films"], ["services", "Services"],
+  ["core-memories", "Core Memories"], ["about", "About"], ["faq", "FAQ"],
+];
+---
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="MÁLA Photography Studio, back to top">
+    <Monogram size={40} />
+    <span class="brand-word">{site.wordmark}</span>
+  </a>
+  <nav aria-label="Primary">
+    <dialog id="menu">
+      <form method="dialog"><button class="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg></button></form>
+      <ul>
+        {links.map(([id, label]) => (
+          <li><a href={`#${id}`} data-nav={id}>{label}{id === "core-memories" && <span class="new-dot" title="New"></span>}</a></li>
+        ))}
+        <li class="menu-only"><a href="#inquire">Check your date</a></li>
+      </ul>
+    </dialog>
+  </nav>
+  <div class="header-actions">
+    <span class="status-pill"><i></i>{site.booking} · Bulacan &amp; nationwide</span>
+    <a class="btn btn-brass btn-sm" href="#inquire">Check your date →</a>
+    <button type="button" class="menu-open" aria-label="Open menu" aria-haspopup="dialog">☰</button>
+  </div>
+  <span class="scroll-progress" aria-hidden="true"><i></i></span>
+</header>
+<script>
+  // The <dialog> is an ordinary inline nav on wide screens and a modal drawer on small ones.
+  const menu = document.getElementById("menu") as HTMLDialogElement;
+  document.querySelector(".menu-open")!.addEventListener("click", () => menu.showModal());
+  menu.addEventListener("click", (e) => {
+    if (menu.matches(":modal") && (e.target === menu || (e.target as HTMLElement).closest("a"))) menu.close();
+  });
+  matchMedia("(min-width: 960px)").addEventListener("change", () => menu.open && menu.close());
+</script>

@@ -1,0 +1,12 @@
+---
+import { site } from "../lib/site";
+---
+<div class="concierge is-away">
+  <div id="talk-menu" hidden>
+    <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href={site.messenger} target="_blank" rel="noopener noreferrer">Messenger</a>
+    <a data-contact="phone" data-label="Call " href="#inquire">Call the studio</a>
+    <a data-contact="email" data-label="Email " href="#inquire">Email the studio</a>
+  </div>
+  <button type="button" class="btn btn-brass" id="talk" aria-expanded="false" aria-controls="talk-menu">Talk to us</button>
+</div>

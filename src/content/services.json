@@ -1,0 +1,88 @@
+[
+  {
+    "id": "wedding",
+    "title": "Wedding Photography & Cinematography",
+    "body": "From getting ready to the reception: your photos, a wedding story film and a documentary of the whole day.",
+    "image": "/media/photos/weddings/mariot-wedding-03-480.webp",
+    "alt": "Bride and groom under a veil",
+    "occasion": "wedding",
+    "order": 1
+  },
+  {
+    "id": "sde",
+    "title": "Same Day Edit Film",
+    "body": "We shoot it, edit it, add music and play it at your reception while everyone’s still there.",
+    "image": "/media/posters/film-sde.webp",
+    "alt": "Frame from a same day edit film",
+    "occasion": "wedding",
+    "sample": "jayson-and-joyce",
+    "order": 2
+  },
+  {
+    "id": "debut",
+    "title": "Debuts & Milestone Celebrations",
+    "body": "18th birthdays, pre-debut shoots, big birthdays and christenings. We’ll guide you the whole way.",
+    "image": "/media/photos/debut/cielo-01-480.webp",
+    "alt": "Debutante holding flowers",
+    "occasion": "debut",
+    "order": 3
+  },
+  {
+    "id": "commercial",
+    "title": "Commercial, Brand & Real Estate",
+    "body": "Promo videos, product shots, creator content and property tours.",
+    "image": "/media/posters/film-commercial.webp",
+    "alt": "Café interior from a commercial",
+    "occasion": "brand",
+    "sample": "xiao-cafe",
+    "order": 4
+  },
+  {
+    "id": "travel",
+    "title": "Travel, Destination & Lifestyle",
+    "body": "Taking the trip? We’ll tell the story, from the beach to the mountains.",
+    "image": "/media/posters/film-travel.webp",
+    "alt": "Riders on an open road",
+    "occasion": "brand",
+    "sample": "sponty-rides",
+    "order": 5
+  },
+  {
+    "id": "drone",
+    "title": "Licensed Drone Videography",
+    "body": "Big views of your venue and the scenery, flown only when the weather, venue and airspace rules say it’s okay.",
+    "image": "/media/posters/film-sherry.webp",
+    "alt": "Scene from a film with aerial shots",
+    "occasion": "wedding",
+    "sample": "sherry-and-rein",
+    "order": 6
+  },
+  {
+    "id": "roving",
+    "title": "Roving Photoman · Core Memories by MÁLA",
+    "body": "A photographer who wanders around with your guests and gives them keepsakes from the party.",
+    "image": "/media/photos/weddings/3-480.webp",
+    "alt": "Couple blowing bubbles in a garden",
+    "occasion": "wedding",
+    "order": 7
+  },
+  {
+    "id": "portraits",
+    "title": "Portraits, Music Videos & Creator Content",
+    "body": "Solo and couple portraits, music videos and short reels for your socials.",
+    "image": "/media/posters/still-mv.webp",
+    "alt": "Still from a music video",
+    "occasion": "brand",
+    "sample": "hindi-pala-ako",
+    "order": 8
+  },
+  {
+    "id": "editing",
+    "title": "Standalone Photo & Video Editing",
+    "body": "Already have photos or footage? We’ll pick, edit and give them that warm film look.",
+    "image": "/media/photos/lab/graded-1200.webp",
+    "alt": "Colour graded wedding portrait",
+    "occasion": "post",
+    "order": 9
+  }
+]

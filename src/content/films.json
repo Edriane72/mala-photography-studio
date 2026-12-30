@@ -1,0 +1,144 @@
+[
+  {
+    "id": "moses-and-laine",
+    "title": "Moses & Laine",
+    "kind": "Pre-wedding film",
+    "category": "weddings",
+    "aspectRatio": "16:9",
+    "placement": "flagship",
+    "media": "moses",
+    "fullFile": "wedding_cinematography_moses_and_laine.mp4",
+    "summary": "A chill save-the-date with coffee, lakeside walks and lots of little glances.",
+    "strip": {
+      "brief": "A pre-wedding film for Moses and Laine, dated 05.03.2025 on the title.",
+      "craft": "Drone shots to set the scene, cameras that follow along and a soft green-and-amber color.",
+      "payoff": "Lakeside walks, coffee in the park and quiet moments, just the two of them."
+    },
+    "order": 1
+  },
+  {
+    "id": "hindi-pala-ako",
+    "title": "Hindi Pala Ako",
+    "kind": "Official music video · Dylan Burton",
+    "category": "music-video",
+    "aspectRatio": "16:9",
+    "placement": "flagship",
+    "media": "mv",
+    "fullFile": "case_study_mv_hindi_pala_ako.mp4",
+    "summary": "A music video for a love story that ends under the carnival lights.",
+    "strip": {
+      "brief": "The official music video for Dylan Burton, released October 2024.",
+      "craft": "Indoor scenes, night shots outside and the glow of the ferris wheel.",
+      "payoff": "Two leads and a story that goes from home to the carnival."
+    },
+    "order": 2
+  },
+  {
+    "id": "r-and-c-pre-wedding",
+    "title": "R + C",
+    "kind": "Pre-wedding reel",
+    "category": "weddings",
+    "aspectRatio": "9:16",
+    "placement": "reel",
+    "media": "baguio",
+    "fullFile": "featured_baguio_pre_wedding.mp4",
+    "summary": "Seaside walks and soft evening light, shot vertical.",
+    "order": 4
+  },
+  {
+    "id": "jayson-and-joyce",
+    "title": "Jayson + Joyce",
+    "kind": "Same day edit",
+    "category": "sde",
+    "aspectRatio": "16:9",
+    "placement": "reel",
+    "media": "sde",
+    "fullFile": "same_day_edit_wedding.mp4",
+    "summary": "Edited on the day itself, ready to play at the reception.",
+    "order": 6
+  },
+  {
+    "id": "sherry-and-rein",
+    "title": "Sherry + Rein",
+    "kind": "Save-the-date with aerials",
+    "category": "drone",
+    "aspectRatio": "16:9",
+    "placement": "reel",
+    "media": "sherry",
+    "fullFile": "drone_videography_sherry_rein.mp4",
+    "summary": "A campus love story, with drone shots to open it and tie it together.",
+    "order": 7
+  },
+  {
+    "id": "honor-philippines",
+    "title": "Honor Philippines",
+    "kind": "Event same day edit",
+    "category": "commercial",
+    "aspectRatio": "16:9",
+    "placement": "reel",
+    "media": "honor",
+    "fullFile": "featured_honor_ph_sde.mp4",
+    "summary": "Stage lights and crowd energy from a brand’s concert event.",
+    "order": 8
+  },
+  {
+    "id": "xiao-cafe",
+    "title": "Xiao Café",
+    "kind": "Commercial",
+    "category": "commercial",
+    "aspectRatio": "16:9",
+    "placement": "sample",
+    "media": "commercial",
+    "fullFile": "commercial_and_brand_video.mp4",
+    "summary": "A café promo that takes you from the counter to the kitchen to the street.",
+    "order": 10
+  },
+  {
+    "id": "sponty-rides",
+    "title": "Travel & Lifestyle",
+    "kind": "Ride film",
+    "category": "travel",
+    "aspectRatio": "16:9",
+    "placement": "sample",
+    "media": "travel",
+    "fullFile": "travel_and_lifestyle_film.mp4",
+    "summary": "Open roads, water stops and friends on two wheels.",
+    "order": 11
+  },
+  {
+    "id": "golden-hour-teaser",
+    "title": "A Little Teaser",
+    "kind": "Wedding teaser",
+    "category": "weddings",
+    "aspectRatio": "9:16",
+    "placement": "reel",
+    "media": "teaser",
+    "fullFile": "03_video.mp4",
+    "summary": "Warm, blurry, golden frames from the night.",
+    "order": 12
+  },
+  {
+    "id": "gerald-and-mervielynn",
+    "title": "Gerald + Mervielynn",
+    "kind": "Wedding teaser",
+    "category": "weddings",
+    "aspectRatio": "9:16",
+    "placement": "reel",
+    "media": "gerald",
+    "fullFile": "04_video.mp4",
+    "summary": "A quick look at their day, all motion and warm light.",
+    "order": 13
+  },
+  {
+    "id": "the-rings",
+    "title": "The Rings",
+    "kind": "Detail reel",
+    "category": "weddings",
+    "aspectRatio": "9:16",
+    "placement": "reel",
+    "media": "rings",
+    "fullFile": "05_video.mp4",
+    "summary": "Rings, water and coloured light, up close.",
+    "order": 14
+  }
+]

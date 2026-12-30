@@ -1,0 +1,28 @@
+<dialog id="story-dialog" class="modal viewer" aria-labelledby="story-heading" data-lenis-prevent>
+  <h2 id="story-heading" class="sr-only">Story</h2>
+  <form method="dialog" class="viewer-close">
+    <button class="icon-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></button>
+  </form>
+  <div class="viewer-stage" id="story-stage">
+    <div class="deck-cards" id="story-deck-cards"></div>
+    <div class="deck-nav" id="story-nav">
+      <button type="button" class="viewer-arrow prev" id="story-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></button>
+      <button type="button" class="viewer-arrow next" id="story-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></button>
+    </div>
+    <div class="viewer-zoom-layer" id="story-zoom-layer" hidden>
+      <img id="story-zoom-img" alt="" draggable="false" />
+    </div>
+  </div>
+</dialog>
+<dialog id="film-dialog" class="modal player" aria-labelledby="film-heading">
+  <form method="dialog" class="player-close"><button class="icon-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg></button></form>
+  <video id="film-player" controls playsinline preload="none"></video>
+  <div class="player-info">
+    <div>
+      <p class="mono" id="film-meta"></p>
+      <h2 id="film-heading">Film</h2>
+      <p id="film-summary"></p>
+    </div>
+    <a class="btn btn-brass" id="film-cta" href="#inquire">I want a film like this →</a>
+  </div>
+</dialog>

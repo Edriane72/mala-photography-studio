@@ -1,0 +1,54 @@
+---
+import { url } from "../lib/site";
+import { photo } from "../lib/media";
+import { mediaVersion } from "../data/media-manifest";
+const reels = [
+  { id: "weddings", label: "Weddings" },
+  { id: "debuts", label: "Debuts" },
+  { id: "brands", label: "Brands & Events" },
+];
+const pillars = [
+  { n: "01", title: "Weddings & Pre-Nups", body: "From small civil vows to big church weddings, happy tears while getting ready and all.", img: photo("weddings/adventure-pre-nup-01").src, cat: "weddings" },
+  { n: "02", title: "Debuts & Family Milestones", body: "Debuts, big birthdays and christenings. We’ll help you feel like the main character.", img: photo("christening/01-image").src, cat: "debuts" },
+  { n: "03", title: "Brands, Creators & Music Videos", body: "Promo videos, property tours, drone shots and music videos.", img: url("/media/posters/still-mv.webp"), href: "#films" },
+];
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <video class="hero-video is-active" muted loop playsinline preload="none" poster={url("/media/posters/hero-weddings.webp")} aria-hidden="true" data-reel="weddings"></video>
+    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="hero-scrim"></div>
+    <div class="hero-content wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">MÁLA Photography Studio</p>
+        <h1 id="hero-title">Capturing Stories <em>Through the Lens</em></h1>
+        <p class="lede">Photos and films for weddings, debuts and brands around Bulacan, Metro Manila and beyond. Camera-shy? No worries, we’ll ease you into it.</p>
+        <div class="cta-row">
+          <a class="btn btn-brass" href="#inquire">Check your date →</a>
+          <button type="button" class="btn btn-glass" data-film="jayson-and-joyce">Watch a same day edit ▶</button>
+        </div>
+      </div>
+      <div class="reel-controls">
+        <div class="segmented" role="group" aria-label="Showreel category">
+          {reels.map((r, i) => (
+            <button type="button" data-reel-tab={r.id} data-src={url(`/media/hero/${r.id}`).split("?")[0]} data-v={mediaVersion} data-poster={url(`/media/posters/hero-${r.id}.webp`)} aria-pressed={i === 0 ? "true" : "false"}>{r.label}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="pillars wrap">
+    {pillars.map((p) => (
+      <li class="pillar">
+        <a href={p.href ?? "#work"} data-category-link={p.cat}>
+          <span class="pillar-media">
+            <img src={p.img} alt="" loading="lazy" width="480" height="320" />
+          </span>
+          <span class="mono">{p.n}</span>
+          <h2>{p.title}</h2>
+          <p>{p.body}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

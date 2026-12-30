@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+const faqs = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <p class="eyebrow">Good to know</p>
+      <h2 id="faq-title">Got <em>questions</em>?</h2>
+      <p>The stuff people usually ask us before booking.</p>
+    </div>
+    <div>
+      {faqs.map(({ data }) => (<details name="faq"><summary>{data.question}</summary><p>{data.answer}</p></details>))}
+    </div>
+  </div>
+</section>

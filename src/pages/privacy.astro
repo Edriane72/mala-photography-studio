@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, url } from "../lib/site";
+---
+<Layout title={`Privacy · ${site.name}`} description={`How ${site.name} handles the details you send in a date inquiry.`} path="/privacy/">
+  <main id="main" class="page">
+    <p><a href={url("/")}>← Back to {site.wordmark}</a></p>
+    <h1>Privacy</h1>
+    <p>This page explains what happens to the details you send to {site.name}, {site.city}.</p>
+    <h2>What we collect</h2>
+    <p>Only what you type into the date inquiry form: the occasion and package you picked, event date, venue or city, your name, a way to contact you, and any notes.</p>
+    <h2>Why we collect it</h2>
+    <p>To check the date, answer your inquiry and prepare a quote. We handle it in line with the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+    <h2>Who else handles it</h2>
+    <ul>
+      <li>The website host and the email service that delivers the form to the studio.</li>
+      <li>A spam check, which may see technical details such as your IP address.</li>
+      <li>Messenger or WhatsApp, if you choose to contact us there. Their own privacy policies apply.</li>
+    </ul>
+    <h2>Cookies and tracking</h2>
+    <p>This site has no advertising or analytics trackers of its own.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your details, or object to how they are used. You can also complain to the National Privacy Commission.</p>
+    <p>Contact the studio on <a href={`tel:+${site.phoneIntl}`}>{site.phoneDisplay}</a> or through the <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook page</a>.</p>
+  </main>
+</Layout>

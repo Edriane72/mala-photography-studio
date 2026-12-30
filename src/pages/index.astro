@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Work from "../components/Work.astro";
+import Films from "../components/Films.astro";
+import Process from "../components/Process.astro";
+import Services from "../components/Services.astro";
+import CoreMemories from "../components/CoreMemories.astro";
+import About from "../components/About.astro";
+import Reviews from "../components/Reviews.astro";
+import Faq from "../components/Faq.astro";
+import Inquiry from "../components/Inquiry";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import Concierge from "../components/Concierge.astro";
+import Modals from "../components/Modals.astro";
+import { site, url } from "../lib/site";
+import { filmSizes } from "../data/media-manifest";
+
+const fullBase = (import.meta.env.PUBLIC_FULL_FILM_BASE || "").replace(/\/$/, "");
+const films = Object.fromEntries(
+  (await getCollection("films")).map(({ id, data }) => [id, {
+    title: data.title,
+    kind: data.credit ? `${data.kind} · ${data.credit}` : data.kind,
+    summary: data.summary,
+    category: data.category,
+    src: fullBase ? `${fullBase}/${data.fullFile}` : url(`/media/films/${data.media}.mp4`),
+    poster: url(`/media/posters/film-${data.media}.webp`),
+    ratio: filmSizes[data.media as keyof typeof filmSizes].reduce((w, h) => w / h),
+  }]),
+);
+---
+<Layout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Work />
+    <Films />
+    <Process />
+    <Services />
+    <CoreMemories />
+    <About />
+    <Reviews />
+    <Faq />
+    <section class="inquire section textured" id="inquire" aria-labelledby="inquire-title">
+      <div class="wrap inquire-grid">
+        <div>
+          <p class="eyebrow">Takes about a minute</p>
+          <h2 id="inquire-title">So, when’s the <em>big day</em>?</h2>
+          <p>Weekends fill up fast, especially wedding season from November to May. Send us your date and we’ll get back to you.</p>
+          <ul class="contact-list">
+            <li><span class="mono">Email</span><Contact kind="email" copy /></li>
+            <li><span class="mono">Phone · Viber · SMS</span><Contact kind="phone" copy /></li>
+            <li><span class="mono">WhatsApp</span><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">wa.me/639254912493</a></li>
+            <li><span class="mono">Messenger</span><a href={site.messenger} target="_blank" rel="noopener noreferrer">MÁLA Photography Studio</a></li>
+            <li><span class="mono">Where we are</span><span>{site.city}</span></li>
+          </ul>
+        </div>
+        <Inquiry client:idle turnstileKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ""} />
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Concierge />
+  <Modals />
+  <script type="application/json" id="film-data" is:inline set:html={JSON.stringify(films).replace(/</g, "\\u003c")} />
+  <script>
+    import "../scripts/main";
+  </script>
+</Layout>
