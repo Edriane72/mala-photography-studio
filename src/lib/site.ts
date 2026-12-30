@@ -5,7 +5,6 @@ export const site = {
   wordmark: "MÁLA",
   owner: "Joswa Mahinay",
   city: "City of San Jose del Monte, Bulacan",
-  booking: "Taking date inquiries",
   phoneDisplay: "0925-491-2493",
   phoneIntl: "639254912493",
   emailUser: "mahinayjoswa1",

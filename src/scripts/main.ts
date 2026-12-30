@@ -138,22 +138,37 @@ if (!reduced.matches && track.offsetWidth > ribbon.clientWidth) {
   // inert blocks focus; clicks on a clone are forwarded to the real card.
   $$("video", clone).forEach((v) => v.remove());
   ribbon.append(clone);
+  let span = clone.offsetLeft - track.offsetLeft;
+  let pageScrolling = false;
+  let scrollIdleTimer = 0;
+  addEventListener("scroll", () => {
+    pageScrolling = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = window.setTimeout(() => (pageScrolling = false), 140);
+  }, { passive: true });
+  const measureSpan = () => { span = clone.offsetLeft - track.offsetLeft; };
+  new ResizeObserver(measureSpan).observe(ribbon);
   const glide = (now: number) => {
-    const span = clone.offsetLeft - track.offsetLeft;
     const dt = Math.min(now - (last || now), 64);
     last = now;
-    if (ribbonSeen && !hold && !blocked && !reduced.matches && span > 0) {
-      if (Math.abs(ribbon.scrollLeft - pos) > 2) pos = ribbon.scrollLeft;
+    if (ribbonSeen && !hold && !blocked && !pageScrolling && !reduced.matches && span > 0) {
       pos = (pos + (span / 45000) * dt) % span;
       ribbon.scrollLeft = pos;
     }
     if (ribbonSeen) requestAnimationFrame(glide);
     else last = 0;
   };
+  ribbon.addEventListener("scroll", () => {
+    if (hold) pos = ribbon.scrollLeft;
+  }, { passive: true });
   new IntersectionObserver(([e]) => {
     const was = ribbonSeen;
     ribbonSeen = e.isIntersecting;
-    if (ribbonSeen && !was) requestAnimationFrame(glide);
+    if (ribbonSeen && !was) {
+      measureSpan();
+      pos = ribbon.scrollLeft;
+      requestAnimationFrame(glide);
+    }
   }).observe(ribbon);
 }
 for (const type of ["pointerenter", "focusin", "touchstart"]) ribbon.addEventListener(type, () => (hold = true), { passive: true });

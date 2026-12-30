@@ -15,7 +15,7 @@ const stack = ["agot/14-image", "intimate/36-image", "birthday/08-image"].map((i
       </div>
     </div>
     <div class="print-stack" aria-hidden="true">
-      {stack.map((src) => (<img src={src} alt="" loading="lazy" width="274" height="416" />))}
+      {stack.map((src) => (<img src={src} alt="" loading="lazy" decoding="async" width="274" height="416" />))}
     </div>
   </div>
 </section>

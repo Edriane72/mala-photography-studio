@@ -17,7 +17,7 @@ const poster = (m: string) => url(`/media/posters/film-${m}.webp`);
     {flagship.map((f, i) => (
       <div role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} hidden={i !== 0} class="stage-panel">
         <button type="button" class="theater" data-film={f.id} aria-label={`Play ${f.data.title}`}>
-          <img src={poster(f.data.media)} alt="" width="640" height="360" loading="lazy" />
+          <img src={poster(f.data.media)} alt="" width="640" height="360" loading="lazy" decoding="async" />
           <span class="play" aria-hidden="true">▶</span>
         </button>
         <p class="mono">{f.data.kind}{f.data.credit && ` · ${f.data.credit}`}</p>
@@ -37,7 +37,7 @@ const poster = (m: string) => url(`/media/posters/film-${m}.webp`);
       {reels.map((f) => (
         <li>
           <button type="button" class="reel-card" data-film={f.id}>
-            <img src={url(`/media/posters/reel-${f.data.media}.webp`)} alt="" width="540" height="960" loading="lazy" />
+            <img src={url(`/media/posters/reel-${f.data.media}.webp`)} alt="" width="540" height="960" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" data-preview={url(`/media/previews/${f.data.media}.mp4`)} aria-hidden="true"></video>
             <span class="reel-label"><strong>{f.data.title}</strong><span class="mono">{f.data.kind}</span></span>
           </button>

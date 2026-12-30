@@ -42,7 +42,7 @@ const pillars = [
       <li class="pillar">
         <a href={p.href ?? "#work"} data-category-link={p.cat}>
           <span class="pillar-media">
-            <img src={p.img} alt="" loading="lazy" width="480" height="320" />
+            <img src={p.img} alt="" loading="lazy" decoding="async" width="480" height="320" />
           </span>
           <span class="mono">{p.n}</span>
           <h2>{p.title}</h2>

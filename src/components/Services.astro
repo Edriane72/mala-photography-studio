@@ -12,7 +12,7 @@ const services = (await getCollection("services")).sort((a, b) => a.data.order -
         <details name="svc">
           <summary>{data.title}</summary>
           <div class="service-body">
-            <img src={url(data.image)} alt={data.alt} loading="lazy" width="480" height="320" />
+            <img src={url(data.image)} alt={data.alt} loading="lazy" decoding="async" width="480" height="320" />
             <p>{data.body}</p>
             <p class="service-links">
               <a href="#inquire" data-occasion={data.occasion}>Ask about this →</a>

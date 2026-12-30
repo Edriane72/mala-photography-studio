@@ -18,8 +18,8 @@ const gear = [
       <p>I’m based in San Jose del Monte, Bulacan, and I started MÁLA because your biggest days shouldn’t feel like a stiff photo shoot. I look for the real stuff: a quiet glance, a sudden laugh, that deep breath right before the church doors open. Then I frame, edit and color it into a film you’ll want to rewatch.</p>
       <h3>Before and after our color edit</h3>
       <div class="compare" style="--split:50%">
-        <img src={url("/media/photos/lab/graded-1200.webp")} alt="Wedding frame with the MÁLA warm filmic grade" loading="lazy" width="1200" height="800" />
-        <img class="flat" src={url("/media/photos/lab/flat-simulated-1200.webp")} alt="The same frame in a simulated flat profile" loading="lazy" width="1200" height="800" />
+        <img src={url("/media/photos/lab/graded-1200.webp")} alt="Wedding frame with the MÁLA warm filmic grade" loading="lazy" decoding="async" width="1200" height="800" />
+        <img class="flat" src={url("/media/photos/lab/flat-simulated-1200.webp")} alt="The same frame in a simulated flat profile" loading="lazy" decoding="async" width="1200" height="800" />
         <input type="range" min="0" max="100" value="50" aria-label="Compare flat frame and MÁLA film grade" />
       </div>
       <p class="mono note">Drag the slider. The “before” is a simulation we made from the finished photo, just to show the difference.</p>

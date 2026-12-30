@@ -14,7 +14,7 @@ const steps = [
       <p class="eyebrow">How it goes</p>
       <h2 id="process-title">From “we’re so awkward” to “we felt like <em>movie stars</em>.”</h2>
       <div class="process-stage" aria-hidden="true">
-        {steps.map((s, i) => (<img src={s.img} alt="" loading="lazy" width="480" height="600" class:list={[{ "is-active": i === 0 }]} />))}
+        {steps.map((s, i) => (<img src={s.img} alt="" loading="lazy" decoding="async" width="480" height="600" class:list={[{ "is-active": i === 0 }]} />))}
       </div>
     </div>
     <div class="timeline">
@@ -22,7 +22,7 @@ const steps = [
       <ol>
         {steps.map((s, i) => (
           <li data-step={i} class:list={[{ "is-current": i === 0 }]}>
-            <img src={s.img} alt={s.alt} loading="lazy" width="480" height="320" />
+            <img src={s.img} alt={s.alt} loading="lazy" decoding="async" width="480" height="320" />
             <span class="mono">Step 0{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.body}</p>

@@ -21,7 +21,7 @@ const present = (Object.keys(labels) as (keyof typeof labels)[]).filter((c) => s
         return (
           <li class="story" data-category={data.category} data-flip-id={id}>
             <button type="button" data-story={id} aria-haspopup="dialog">
-              <span class="story-frame"><img src={p.src} srcset={p.srcset} sizes="(min-width: 960px) 80vw, 160vw" width={p.width} height={p.height} alt={`${data.title}, ${data.location}`} loading="lazy" decoding="async" /></span>
+              <span class="story-frame"><img src={p.src} srcset={p.srcset} sizes="(min-width: 720px) 52vw, 96vw" width={p.width} height={p.height} alt={`${data.title}, ${data.location}`} loading="lazy" decoding="async" /></span>
               <span class="story-title">{data.title}</span>
               <span class="mono">{data.location} · {data.deliverables.join(" · ")}</span>
             </button>
