@@ -143,7 +143,7 @@
 .gallery { display: grid; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: start; }
 .story button { display: block; width: 100%; text-align: left; }
 .story-frame { display: block; overflow: hidden; border-radius: 12px; background: var(--bg-burgundy-gradient); aspect-ratio: 4 / 5; }
-.story-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.55s var(--ease-dolly); }
+.story-frame img { position: relative; top: -7%; width: 100%; height: 114%; object-fit: cover; transition: scale 0.55s var(--ease-dolly); will-change: transform; }
 .story button:hover img { scale: 1.05; }
 .story-title { display: block; margin-top: 0.8rem; font: 500 1.6rem / 1.2 var(--font-display); }
 .story .mono { display: block; font-size: 0.75rem; }
