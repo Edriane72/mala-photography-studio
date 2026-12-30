@@ -21,7 +21,7 @@ const steps = [
       <span class="rail" aria-hidden="true"><i></i></span>
       <ol>
         {steps.map((s, i) => (
-          <li data-step={i}>
+          <li data-step={i} class:list={[{ "is-current": i === 0 }]}>
             <img src={s.img} alt={s.alt} loading="lazy" width="480" height="320" />
             <span class="mono">Step 0{i + 1}</span>
             <h3>{s.title}</h3>

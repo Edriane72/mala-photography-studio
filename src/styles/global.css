@@ -89,7 +89,7 @@
 
 /* hero */
 .hero { background: var(--bg-cinema-noir); }
-.hero-stage { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-stage { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; will-change: clip-path; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(6px); transition: opacity 0.55s var(--ease-dolly), filter 0.55s var(--ease-dolly); }
 .hero-video.is-active { opacity: 1; filter: blur(0); }
 .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(25 3 2 / 0.55) 0%, rgb(25 3 2 / 0.3) 35%, rgb(47 8 4 / 0.94) 100%); }
@@ -146,7 +146,7 @@
 .gallery { display: grid; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: start; }
 .story button { display: block; width: 100%; text-align: left; }
 .story-frame { display: block; overflow: hidden; border-radius: 12px; background: var(--bg-burgundy-gradient); aspect-ratio: 4 / 5; }
-.story-frame img { position: relative; top: -7%; width: 100%; height: 114%; object-fit: cover; transition: scale 0.55s var(--ease-dolly); }
+.story-frame img { position: relative; top: -7%; width: 100%; height: 114%; object-fit: cover; transition: scale 0.55s var(--ease-dolly); will-change: transform; }
 .story button:hover img { scale: 1.05; }
 .story-title { display: block; margin-top: 0.8rem; font: 500 1.6rem / 1.2 var(--font-display); }
 .story .mono { display: block; font-size: 0.75rem; }

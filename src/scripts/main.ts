@@ -307,7 +307,9 @@ let zoomed = false;
 let currentP = 0;
 let targetP = 0;
 let deckRaf = 0;
+let deckLastTime = 0;
 let settleTimer = 0;
+let lastScrollDir = 0;
 let touchStartY: number | null = null;
 let touchStartP = 0;
 let touchMoved = false;
@@ -377,12 +379,10 @@ function renderDeckAt(p: number) {
       const tx = sign * depth * 18;
       const ty = depth * 16;
       const rot = sign * depth * 2.8;
-      const bright = Math.max(0.56, 1 - depth * 0.14);
-      const opacity = d > 2.5 ? Math.max(0, 1 - (d - 2.5) / 0.85) : 1;
+      const opacity = d > 2.4 ? Math.max(0, 1 - (d - 2.4) / 0.9) : Math.max(0.45, 1 - depth * 0.18);
       card.style.visibility = "visible";
       card.style.opacity = opacity.toFixed(3);
       card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-      card.style.filter = depth > 0.015 ? `brightness(${bright.toFixed(3)})` : "none";
       card.style.pointerEvents = d < 0.28 ? "auto" : "none";
     } else {
       const u = -d;
@@ -395,21 +395,24 @@ function renderDeckAt(p: number) {
       card.style.visibility = "visible";
       card.style.opacity = opacity.toFixed(3);
       card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-      card.style.filter = "none";
       card.style.pointerEvents = u < 0.2 ? "auto" : "none";
     }
   }
   syncActiveIndex(nearest);
 }
-function tickDeck() {
+function tickDeck(now: number) {
   deckRaf = 0;
+  const dt = deckLastTime ? Math.min(0.05, (now - deckLastTime) / 1000) : 1 / 60;
+  deckLastTime = now;
   const diff = targetP - currentP;
   if (reduced.matches || Math.abs(diff) < 0.001) {
     currentP = targetP;
+    deckLastTime = 0;
     renderDeckAt(currentP);
     return;
   }
-  currentP += diff * 0.14;
+  const alpha = 1 - Math.exp(-12 * dt);
+  currentP += diff * alpha;
   renderDeckAt(currentP);
   deckRaf = requestAnimationFrame(tickDeck);
 }
@@ -418,9 +421,11 @@ function setTargetP(next: number, instant = false) {
   targetP = Math.max(0, Math.min(maxIdx, next));
   if (instant || reduced.matches) {
     currentP = targetP;
+    deckLastTime = 0;
     if (deckRaf) { cancelAnimationFrame(deckRaf); deckRaf = 0; }
     renderDeckAt(currentP);
   } else if (!deckRaf) {
+    deckLastTime = 0;
     deckRaf = requestAnimationFrame(tickDeck);
   }
 }
@@ -428,12 +433,19 @@ function scheduleSettle() {
   clearTimeout(settleTimer);
   settleTimer = window.setTimeout(() => {
     if (touchStartY !== null) return;
-    setTargetP(Math.round(targetP));
-  }, 170);
+    const settled = lastScrollDir > 0
+      ? Math.ceil(targetP - 0.16)
+      : lastScrollDir < 0
+        ? Math.floor(targetP + 0.16)
+        : Math.round(targetP);
+    lastScrollDir = 0;
+    setTargetP(settled);
+  }, 150);
 }
 function goToCard(index: number) {
   if (!shots.length) return;
   clearTimeout(settleTimer);
+  lastScrollDir = 0;
   setZoom(false);
   setTargetP(Math.max(0, Math.min(shots.length - 1, index)));
 }
@@ -452,7 +464,9 @@ storyDialog.addEventListener("wheel", (e) => {
   e.stopPropagation();
   if (zoomed || shots.length <= 1) return;
   const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 360 : e.deltaY;
-  setTargetP(targetP + dy / 340);
+  if (Math.abs(dy) < 1) return;
+  lastScrollDir = dy > 0 ? 1 : -1;
+  setTargetP(targetP + dy / 300);
   scheduleSettle();
 }, { passive: false });
 
@@ -463,21 +477,32 @@ viewerStage.addEventListener("pointerdown", (e) => {
   touchStartY = e.clientY;
   touchStartP = targetP;
   touchMoved = false;
+  lastScrollDir = 0;
   clearTimeout(settleTimer);
 });
 viewerStage.addEventListener("pointermove", (e) => {
   if (touchStartY === null || e.pointerType !== "touch") return;
   const dy = touchStartY - e.clientY;
   if (Math.abs(dy) > 8) touchMoved = true;
+  if (Math.abs(dy) > 12) lastScrollDir = dy > 0 ? 1 : -1;
   setTargetP(touchStartP + dy / Math.max(220, viewerStage.clientHeight * 0.48));
 });
 const endTouch = () => {
   if (touchStartY === null) return;
   touchStartY = null;
-  setTargetP(Math.round(targetP));
+  const settled = lastScrollDir > 0
+    ? Math.ceil(targetP - 0.16)
+    : lastScrollDir < 0
+      ? Math.floor(targetP + 0.16)
+      : Math.round(targetP);
+  lastScrollDir = 0;
+  setTargetP(settled);
 };
 viewerStage.addEventListener("pointerup", endTouch);
 viewerStage.addEventListener("pointercancel", endTouch);
+addEventListener("resize", () => {
+  if (storyDialog.open) renderDeckAt(currentP);
+}, { passive: true });
 
 // Clicking the blurred transparent background outside the photocard closes the viewer.
 viewerStage.addEventListener("click", (e) => {
@@ -606,6 +631,7 @@ function selectTab(tab: HTMLButtonElement) {
     t.tabIndex = on ? 0 : -1;
     document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
   });
+  motion?.refresh();
 }
 filmTabs.forEach((tab, i) => {
   tab.addEventListener("click", () => selectTab(tab));
@@ -668,4 +694,4 @@ jumpToHash();
 addEventListener("load", jumpToHash, { once: true });
 
 const boot = () => import("./motion").then(async (m) => (motion = await m.initMotion()));
-if (!reduced.matches) "requestIdleCallback" in window ? requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 200);
+if (!reduced.matches) queueMicrotask(boot);
